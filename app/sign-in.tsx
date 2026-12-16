@@ -24,7 +24,7 @@ export default function SignIn() {
         }
         try {
             await signIn(email);
-        } catch (error) {
+        } catch {
             Alert.alert('Error', 'Failed to sign in');
         }
     };
@@ -96,7 +96,7 @@ export default function SignIn() {
                         </TouchableOpacity>
 
                         <View style={styles.footer}>
-                            <Text style={[styles.footerText, { color: theme.icon }]}>Don't have an account? </Text>
+                            <Text style={[styles.footerText, { color: theme.icon }]}>Don&apos;t have an account? </Text>
                             <Link href="/sign-up" asChild>
                                 <TouchableOpacity>
                                     <Text style={[styles.link, { color: theme.primary }]}>Sign Up</Text>

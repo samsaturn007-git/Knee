@@ -33,7 +33,7 @@ export function CircularProgress({
 
     useEffect(() => {
         animatedProgress.value = withTiming(progress, { duration: 1500 });
-    }, [progress]);
+    }, [progress, animatedProgress]);
 
     const animatedProps = useAnimatedProps(() => ({
         strokeDashoffset: circumference * (1 - animatedProgress.value),

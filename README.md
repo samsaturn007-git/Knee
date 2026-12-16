@@ -29,24 +29,7 @@ npm start
 
 Use the terminal shortcuts to open an Android emulator or an iOS simulator on macOS. On the sign-in screen, enter a sample address such as `demo@example.com` and a throwaway password. Direct sign-in opens a local session. Sign-up takes you through onboarding. Use fictional details for both paths.
 
-<details>
-<summary>Browser preview and Metro workaround</summary>
-
-Run `npm run web`. If Metro reports that `tslib.default` is undefined, stop the server and create a local `metro.config.js` in the repository root with the following contents. This is the web-only resolution override used to capture the screenshots.
-
-```js
-const { getDefaultConfig } = require('expo/metro-config');
-const config = getDefaultConfig(__dirname);
-config.resolver.resolveRequest = (context, name, platform) =>
-  platform === 'web' && name === 'tslib'
-    ? { type: 'sourceFile', filePath: require.resolve('tslib') }
-    : context.resolveRequest(context, name, platform);
-module.exports = config;
-```
-
-Restart with `npm run web -- --clear`. Use a narrow browser window to see the phone layout.
-
-</details>
+For a browser preview, run `npm run web`. The [Metro configuration](metro.config.js) resolves the CommonJS entry for `tslib` on web only. If an older bundle is cached, restart with `npm run web -- --clear`. Run `npx expo export --platform web` to generate static pages in `dist/`.
 
 ## Where the readings come from
 

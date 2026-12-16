@@ -48,7 +48,7 @@ function RootLayoutNav() {
         router.replace('/(tabs)');
       }
     }
-  }, [user, isLoading, segments]);
+  }, [user, isLoading, segments, router]);
 
   if (isLoading) {
     return null;

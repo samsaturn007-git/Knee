@@ -50,7 +50,7 @@ export function AlertOverlay({ visible, type, onDismiss }: AlertOverlayProps) {
                         style={[styles.button, { backgroundColor: color }]}
                         onPress={onDismiss}
                     >
-                        <Text style={styles.buttonText}>I'm Safe</Text>
+                        <Text style={styles.buttonText}>I&apos;m Safe</Text>
                     </TouchableOpacity>
                 </Animated.View>
             </BlurView>

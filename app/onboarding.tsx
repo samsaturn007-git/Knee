@@ -34,7 +34,7 @@ export default function Onboarding() {
                 age,
                 isOnboarded: true,
             });
-        } catch (error) {
+        } catch {
             Alert.alert('Error', 'Failed to save profile');
         }
     };

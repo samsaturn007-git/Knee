@@ -28,7 +28,7 @@ export default function SignUp() {
         }
         try {
             await signUp(email);
-        } catch (error) {
+        } catch {
             Alert.alert('Error', 'Failed to sign up');
         }
     };
