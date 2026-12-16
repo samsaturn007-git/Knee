@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# Knee
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native prototype for exploring how a knee monitor might display movement over time. Switch from walking to resting and watch the flexion gauge settle while the stability chart keeps a short history.
 
-## Get started
+<p align="center">
+  <img src="docs/screenshots/monitor.png" width="40%" alt="Monitor showing the flexion gauge, step count and stability history">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/activity.png" width="40%" alt="Activity picker with Walking selected and session statistics below">
+</p>
 
-1. Install dependencies
+**Simulation only.** The screenshots show Expo Web at phone width. The app generates angle, pressure, steps and stability locally. The connection indicator, battery level and analysis results are illustrative. No wearable is paired, and the displayed accuracy is a placeholder.
 
-   ```bash
-   npm install
-   ```
+## Try a session
 
-2. Start the app
+1. Open **Monitor** and watch the gauge through a few walking cycles.
+2. In **Activity**, switch to **Running**. Compare the timing of the peaks with **Walking**, then try **Resting** or **Rehab**.
+3. Return to **Monitor** to see how the new readings affect the chart. **Analysis** shows a sample report layout.
 
-   ```bash
-   npx expo start
-   ```
+## Run with Expo
 
-In the output, you'll find options to open the app in a
+Use Node.js 22, npm and an Expo SDK 54 compatible client or emulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+git clone https://github.com/samsaturn007-git/Knee.git
+cd Knee
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Use the terminal shortcuts to open an Android emulator or an iOS simulator on macOS. On the sign-in screen, enter a sample address such as `demo@example.com` and a throwaway password. Direct sign-in opens a local session. Sign-up takes you through onboarding. Use fictional details for both paths.
 
-## Learn more
+<details>
+<summary>Browser preview and Metro workaround</summary>
 
-To learn more about developing your project with Expo, look at the following resources:
+Run `npm run web`. If Metro reports that `tslib.default` is undefined, stop the server and create a local `metro.config.js` in the repository root with the following contents. This is the web-only resolution override used to capture the screenshots.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```js
+const { getDefaultConfig } = require('expo/metro-config');
+const config = getDefaultConfig(__dirname);
+config.resolver.resolveRequest = (context, name, platform) =>
+  platform === 'web' && name === 'tslib'
+    ? { type: 'sourceFile', filePath: require.resolve('tslib') }
+    : context.resolveRequest(context, name, platform);
+module.exports = config;
+```
 
-## Join the community
+Restart with `npm run web -- --clear`. Use a narrow browser window to see the phone layout.
 
-Join our community of developers creating universal apps.
+</details>
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Where the readings come from
+
+[ActivityContext](context/ActivityContext.tsx) generates the time series for each mode. The [angle gauge](components/KneeAngleGauge.tsx) draws the current value, while [SensorGraph](components/SensorGraph.tsx) renders the history.
+
+The app uses TypeScript, React Native, Expo Router, React Native SVG and Reanimated. [AuthContext](context/AuthContext.tsx) saves the demo profile in AsyncStorage. There is no account server.
