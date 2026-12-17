@@ -16,6 +16,12 @@ A React Native prototype for exploring how a knee monitor might display movement
 2. In **Activity**, switch to **Running**. Compare the timing of the peaks with **Walking**, then try **Resting** or **Rehab**.
 3. Return to **Monitor** to see how the new readings affect the chart. **Analysis** shows a sample report layout.
 
+## From movement to an alert
+
+Watch the stability trace while switching activities. The [monitor](app/%28tabs%29/index.tsx) passes each reading to the [alert hook](hooks/useSmartAlertLogic.ts). The hook checks the most severe condition first and uses a five-second cooldown so consecutive low readings do not flood the alert list.
+
+The thresholds are part of the simulation. They have no clinical interpretation.
+
 ## Run with Expo
 
 Use Node.js 22, npm and an Expo SDK 54 compatible client or emulator.
