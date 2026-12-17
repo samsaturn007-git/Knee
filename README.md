@@ -1,4 +1,4 @@
-# Knee
+# Knee Motion Simulator
 
 A React Native prototype for exploring how a knee monitor might display movement over time. Switch from walking to resting and watch the flexion gauge settle while the stability chart keeps a short history.
 
@@ -21,8 +21,8 @@ A React Native prototype for exploring how a knee monitor might display movement
 Use Node.js 22, npm and an Expo SDK 54 compatible client or emulator.
 
 ```sh
-git clone https://github.com/samsaturn007-git/Knee.git
-cd Knee
+git clone https://github.com/samsaturn007-git/knee-motion-simulator.git
+cd knee-motion-simulator
 npm ci
 npm start
 ```
